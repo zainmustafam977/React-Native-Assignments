@@ -1,14 +1,16 @@
-# MuhammadZain — React Native Setup
+# MuhammadZain — React Native Assignments
 
-[![CI](https://github.com/zainmustafam977/React-Native-Assignment-1/actions/workflows/ci.yml/badge.svg)](https://github.com/zainmustafam977/React-Native-Assignment-1/actions/workflows/ci.yml)
+[![CI](https://github.com/zainmustafam977/React-Native-Assignments/actions/workflows/ci.yml/badge.svg)](https://github.com/zainmustafam977/React-Native-Assignments/actions/workflows/ci.yml)
 [![React Native](https://img.shields.io/badge/React%20Native-0.88.1-61DAFB?logo=react&logoColor=white)](https://reactnative.dev)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178C6?logo=typescript&logoColor=white)](#)
 
+**Name:** Muhammad Zain
+**ID:** F2023266257
 **Course:** Mobile Application Development (MAD)
 **University:** University of Management and Technology (UMT) — School of Systems and Technology (SST)
 **Instructor:** M. Shahbaz Ali
-**Assignment:** 1 — React Native project setup, run on the Android Emulator (20 marks)
+**Assignments:** 1 — React Native project setup (20 marks) · 3 — Auth screens + Bottom Tab Navigation (40 marks)
 
 ---
 
@@ -19,9 +21,10 @@ A production-structured React Native application scaffolded from the official
 Emulator, and verified end-to-end — JS bundle served by Metro, Hermes engine, native
 app launching on device, lint and unit tests green.
 
-The application renders the default React Native welcome screen, which is the exact
-deliverable requested by the brief. No template code was replaced, so the proof
-screenshots correspond one-to-one with the committed source.
+Assignment 1 delivered the default React Native welcome screen on the Android
+Emulator (proof screenshots below, from that stage). The app has since grown
+into Assignment 3, described next; the native Android/iOS projects, CI and
+history from Assignment 1 are preserved.
 
 | Item | Value |
 | --- | --- |
@@ -35,7 +38,49 @@ screenshots correspond one-to-one with the committed source.
 
 ---
 
-## Proof of setup
+## Assignment 3 — Auth Screens + Bottom Tab Navigation (40 marks)
+
+A real mobile app (bare React Native CLI + TypeScript, no Expo/web code),
+built Component Driven Development (CDD) style with reusable components in
+`src/components/` and screens in `src/screens/`.
+
+**Name:** Muhammad Zain · **ID:** F2023266257
+
+### Task 1 — Stack Navigation (20 marks)
+
+- **WelcomeScreen** — "Say hello to your new app", Log In and Sign Up buttons.
+- **SignInScreen** — E-mail or phone number, Password (show/hide eye),
+  Log in button, "OR", and Login with Facebook button.
+- **SignUpScreen** — Full Name, Phone Number, E-mail Address, Password,
+  and Sign Up button.
+- Stack routes: `Welcome`, `SignIn`, `SignUp` (plus `Main` for the tabs),
+  using `@react-navigation/native-stack`.
+- Log In → Sign In, Sign Up → Sign Up, back arrow returns to Welcome.
+- Flexbox layouts, pill inputs/buttons and consistent coral-red styling
+  matching the provided design; form validation with inline errors.
+
+### Task 2 — Bottom Tab Navigation (20 marks)
+
+- Four tab screens: **Home**, **Profile**, **Settings**, **About** — each
+  shows its screen title and a welcome message; About also shows the
+  student Name and ID.
+- Each tab has a vector icon (`react-native-vector-icons`, Ionicons,
+  native font linked on Android and iOS) and a label.
+- Active tab: filled icon + coral-red tint. Inactive: outline icon +
+  grey tint. Customized tab bar: white background, active/inactive tint
+  colours, icon size 24, custom height and label style.
+- Log Out on Profile/Settings resets navigation back to Welcome.
+
+> Note: Log In, Sign Up and the Facebook button are UI/navigation only —
+> there is no real authentication backend, and no session is persisted.
+
+Run it on a device/emulator with `npm run android` (see Quick start).
+Verified with `npm run lint`, `npx tsc --noEmit`, `npm test` and a Metro
+Android bundle; CI runs lint, type-check and tests on every push.
+
+---
+
+## Proof of setup (Assignment 1)
 
 <table>
   <tr>
@@ -133,7 +178,8 @@ Continuous integration runs lint, type-check and tests on every push to `main`
 │       ├── MainActivity.kt    Android entry activity
 │       └── MainApplication.kt Application host / ReactNativeHost
 ├── ios/                       iOS native project (Xcode)
-├── __tests__/App.test.tsx     Jest render test
+├── src/                       Assignment 3: components, screens, navigation, theme, utils
+├── __tests__/                 Jest tests (App render + validation)
 ├── App.tsx                    Root React component
 ├── index.js                   Registers the app with AppRegistry
 ├── app.json                   App name and display name
@@ -158,7 +204,7 @@ Continuous integration runs lint, type-check and tests on every push to `main`
 4. Metro served the bundle on port 8081 and the welcome screen rendered, showing
    `Version: 0.88.1` and `JS Engine: Hermes`.
 5. `npm run lint` — passes with no warnings.
-6. `npm test -- --ci` — 1 suite / 1 test passing.
+6. `npm test -- --ci` — Assignment 1: 1 suite / 1 test passing. Assignment 3: 2 suites / 6 tests passing, lint and type-check clean, Metro Android bundle builds.
 
 ---
 
@@ -173,7 +219,7 @@ sdk.dir=C:/Users/<you>/AppData/Local/Android/Sdk
 
 **`ninja: error: Filename longer than 260 characters`**
 Windows' default path limit is exceeded by NDK object files when the project sits deep in
-the file system. Clone into a short path (for example `C:\dev\React-Native-Assignment-1`)
+the file system. Clone into a short path (for example `C:\dev\React-Native-Assignments`)
 or build through a short drive mapping, e.g. `subst M: C:\long\path\to\project` and build
 from `M:\android`. Enabling Windows long paths (`LongPathsEnabled`) also resolves it.
 
@@ -199,7 +245,7 @@ Run `adb reverse tcp:8081 tcp:8081` and make sure Metro is running (`npm start`)
 
 ## Repository
 
-<https://github.com/zainmustafam977/React-Native-Assignment-1>
+<https://github.com/zainmustafam977/React-Native-Assignments>
 
 ## References
 

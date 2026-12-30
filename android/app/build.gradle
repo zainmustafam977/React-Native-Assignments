@@ -117,3 +117,9 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+// react-native-vector-icons: bundle only the Ionicons font used by the app.
+project.ext.vectoricons = [
+    iconFontNames: ['Ionicons.ttf']
+]
+apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
